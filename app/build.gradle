@@ -1,0 +1,37 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.plugin.compose'
+    id 'com.google.devtools.ksp'
+}
+android {
+    namespace = 'dev.stride.routine'
+    compileSdk = 36
+    defaultConfig {
+        applicationId = 'dev.stride.routine'
+        minSdk = 29
+        targetSdk = 36
+        versionCode = 10
+        versionName = "1.2.1"
+        testInstrumentationRunner = 'androidx.test.runner.AndroidJUnitRunner'
+    }
+    buildFeatures { compose = true }
+    if (project.hasProperty('isolatedTest')) {
+        buildTypes.debug.applicationIdSuffix = '.plancheck'
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+dependencies {
+    implementation platform('androidx.compose:compose-bom:2025.10.01')
+    implementation 'androidx.activity:activity-compose:1.11.0'
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.compose.material:material-icons-extended:1.7.8'
+    implementation 'androidx.room:room-runtime:2.8.4'
+    ksp 'androidx.room:room-compiler:2.8.4'
+    implementation 'androidx.work:work-runtime:2.10.5'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+}
+ksp { arg("room.schemaLocation", "$projectDir/schemas") }

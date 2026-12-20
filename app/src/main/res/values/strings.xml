@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Stride</string>
+    <string name="light_mode">Switch to light theme</string>
+    <string name="dark_mode">Switch to dark theme</string>
+</resources>
